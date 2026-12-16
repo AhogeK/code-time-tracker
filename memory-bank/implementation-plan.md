@@ -29,13 +29,15 @@ ConnectionManager / MigrationManager / SessionRepository / StatsRepository 拆�
 | pull：`SyncChangeDto` 可选 IDE + applier 优先采用服务端值、缺失回退本地 | ✅ 0.21.1 |
 | 服务端：`SyncSessionDto` 可选字段 + `coding_sessions` IDE 列 + 统计回退 | ✅ ctt-server v0.125.4 / v0.125.10 已发布 |
 
-### Phase 4: 发布收尾（0.22.1）🔄 进行中
+### Phase 4: 发布收尾（0.22.1–0.22.2）🔄 待 Marketplace 审核
 
 | 项 | 状态 |
 |---|---|
 | 依赖例行升级（0.22.1：Gson / sqlite-jdbc / Kotlin / IPGP / ben-manes / Gradle 9.9.4） | ✅ 每层 clean build 147 绿 |
 | 关联项目对齐：ctt-server v0.125.4（replay + IDE 字段）、ctt-web v0.80.3 | ✅ 已发布 |
-| 0.22.1 master 同步与 tag/Release | 🔄 非 AI 提交逐条 cherry-pick；annotated tag + GitHub Release 待用户授权 |
+| 0.22.1 master 同步与 tag/Release | ✅ cherry-pick + tag `v0.22.1` + GitHub Release |
+| 0.22.2 商店元数据修正 + 生产 URL 构建 + tag/Release | ✅ 147 绿，包内无 localhost，tag `v0.22.2` |
+| 0.22.2 JetBrains Marketplace Stable 渠道上传 | ✅ 已上传（id 1237883，261.0+），Under review |
 
 ### Phase 5: 待定
 

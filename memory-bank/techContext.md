@@ -38,7 +38,7 @@ codetimetracker/
 
 ## 版本信息
 
-- `pluginVersion`：0.22.1（`gradle/libs.versions.toml` 单一来源，`build.gradle.kts` 引用，禁止硬编码）
+- `pluginVersion`：0.22.2（`gradle/libs.versions.toml` 单一来源，`build.gradle.kts` 引用，禁止硬编码）
 - 版本规则见 AGENTS.md §4.4
 
 ## 依赖变更记录

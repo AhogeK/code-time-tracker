@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-- **版本**: 0.22.1（单一来源 `gradle/libs.versions.toml`）
+- **版本**: 0.22.2（单一来源 `gradle/libs.versions.toml`）
 - **阶段**: 云同步 A–E 全阶段交付完成；当前为契约跟进（ctt-server 版本对接）与统计口径维护
 - **阻塞**: 无
 
@@ -14,6 +14,7 @@
 
 | 版本 | 交付 |
 |---|---|
+| 0.22.2 | Marketplace 元数据修正（Cloud Sync 条目 / 隐私边界 / 真实 changeNotes / 生产默认地址），生产 URL 构建并上传 Stable 渠道（待审核）；tag `v0.22.2` + GitHub Release |
 | 0.22.1 | 例行依赖升级（gson 2.15.0 / sqlite-jdbc 3.55.0.0 / Kotlin 2.5.0 / IPGP 2.20.1 / ben-manes 0.67.0 / Gradle 9.9.4；每层 clean build 147 绿） |
 | 0.22.0 | pull 失败页重放（`replayFromChangeId` 恒发本地游标 + 旧服务端 400 回退并按小时重探）+ 响应 gzip + 吊销自愈收口到所有取页点；构建确定性加固（测试编译不进缓存 + 关闭 Kotlin 增量） |
 | 0.21.2 | 迁移加固：加列前先检查、并发被拒后复查、仍缺失则抛出（只读库测试证明失败可见）；版本 0.21.2 |

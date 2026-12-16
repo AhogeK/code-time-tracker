@@ -298,6 +298,12 @@
 - 事故恢复：立即停止 → 确认污染 → 请用户确认后再处理；禁止静默 reset / force-push 历史。
 - 版本发布前：`pluginVersion` 与 README badge 一致；`gradle/libs.versions.toml` 单一来源；
   CHANGELOG/Release notes 如存在需写确切版本与提交。
+- **发布包必须注入生产地址**：构建 Marketplace 包时显式传入
+  `-Pctt.webUrl=... -Pctt.serverUrl=...`（当前为 `https://ctt.ahogek.com/settings/api-keys` 与
+  `https://ctt.ahogek.com/ctt-server`），并在打包前核对 `build/generated/syncConfig/.../SyncWebConfig.kt`、
+  打包后解包核对 `SyncWebConfig` 与 jar 内不含 `localhost`；禁止上传带本地服务配置的包。
+- 上传 Marketplace 的版本必须与已打 tag 的 `master` commit 一致，选 Stable 渠道；上传后记录版本 id、
+  渠道与审核状态（Under review 不是已发布）。
 - **阶段性完成必须有 release**：非 AI 产品代码/版本变更合入 `master` 且构建通过后，
   在产出该版本的**确切 master commit** 上打 annotated tag `v<pluginVersion>` 并推送，再发同名
   GitHub Release（英文 release notes，写明变更、兼容性/平台要求与验证）；tag/Release 不可变，

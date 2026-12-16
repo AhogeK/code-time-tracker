@@ -45,9 +45,9 @@ Master AI-content paths (must not appear on `master`): `AGENTS.md`, `memory-bank
   targeting `master`.
 - `.github/workflows/qodana_code_quality.yml`: Qodana scan on PRs targeting `master` and manual dispatch.
 - There is no PR-hygiene workflow in this repository; AGENTS §2.3 rules are checked manually.
-- Version single source: `gradle/libs.versions.toml` → `pluginVersion` (currently `0.22.1`).
+- Version single source: `gradle/libs.versions.toml` → `pluginVersion` (currently `0.22.2`).
 - Release artifacts: annotated tag `v<pluginVersion>` + GitHub Release on the exact `master` commit;
-  last release `v0.8.10` (legacy), versions `0.9.0`–`0.22.1` have no tag/Release yet (0.22.1 tag pending authorization).
+  releases `v0.22.1` and `v0.22.2` exist; `v0.9.0`–`v0.22.0` remain untagged (legacy gap, not backfilled).
 - README version badge must match `pluginVersion`.
 
 ## Domain inventory

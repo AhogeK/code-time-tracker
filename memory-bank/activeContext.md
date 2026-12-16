@@ -1,12 +1,23 @@
 # Active Context
 
+## [2026-12-17] - Marketplace 发布（版本 0.22.2）
+
+- 商店页现状（发布前核对）：仅 0.8.10（251.0+，2025.1/Java 21 文案）；缺少 Cloud Sync 功能条目、隐私描述"never sent to external servers"与可选同步矛盾、changeNotes 仍为 "Initial version"
+- 元数据修正：`plugin.xml` 增加 Cloud Sync 条目并改写隐私边界（本地 SQLite；同步可选且只连接用户配置的自托管服务）；`build.gradle.kts` changeNotes 改为真实更新说明；服务端地址 tooltip 改为生产示例；版本 0.22.1 → 0.22.2（v0.22.1 tag 已发布，不可移动，新增 PATCH）
+- 发布地址核对：官网 `https://ctt.ahogek.com/`（ctt-web 与 ctt-server 同源，API 前缀 `/ctt-server`）；`-Pctt.webUrl=https://ctt.ahogek.com/settings/api-keys`（API Key 页，未登录会带 redirect 跳登录）、`-Pctt.serverUrl=https://ctt.ahogek.com/ctt-server`
+- 线上路径实测：`/api/v1` 全部 6 个插件调用（ApiKey 探测、devices GET/POST、sync pull/push、users/me）以无效 key 探测均返回 `401 AUTH_003`（服务端响应）；错误上下文路径落到 SPA 200，确认路径直达 API
+- 产物核对：`buildPlugin` 以生产属性构建，解包 `SyncWebConfig` 为生产 URL、jar 内无 localhost 字符串；147/147 测试通过；包 `code-time-tracker-0.22.2.zip` sha256 `abae939963c521cd9d1ca8c90db34bc9018da22e0794cb1ee86093ab6114c5b7`
+- 提交：develop `d2e9231`（元数据/提示）+ `1c84410`（0.22.2）；master cherry-pick 为 `673ceea` + `3172b2f`；tag `v0.22.2` + GitHub Release
+- Marketplace：Stable 渠道上传成功，版本 0.22.2（id 1237883，Compatibility 261.0+，13.04 MB，What's New 已更新），状态 **Under review**（人工审核，等待 JetBrains 审核通过，期间公开页仍显示 0.8.10）
+- 规则补充：AGENTS §6 新增发布包必须注入生产地址并解包核对；禁止上传 localhost 配置包
+
 ## [2026-12-17] - 例行依赖升级与发布收尾准备（版本 0.22.1）
 
 - 检测：`./gradlew dependencyUpdates`（release 通道）→ 可升级项 gson、sqlite-jdbc、Kotlin、IPGP、ben-manes、Gradle wrapper；JDK 25.0.5.1 已是 LTS 线内；IntelliJ 编译平台 2026.1（sinceBuild 261）按项目边界不升级（pluginVerification 已含 2026.2.6）
 - 分层升级并逐层 `clean build`（147/147 全绿）：gson 2.14.0→2.15.0 + sqlite-jdbc 3.53.4.0→3.55.0.0 → IPGP 2.19.0→2.20.1 + ben-manes 0.64.0→0.67.0 → Gradle wrapper 9.8.0→9.9.4 → Kotlin 2.4.20→2.5.0（2.x 内小版本，无需确认）
 - 关联项目已发布：ctt-server 最新 tag `v0.125.4`（appVersion 0.125.10）已含 `replayFromChangeId` 与 IDE 元数据字段；ctt-web `v0.80.3`；插件侧协议兼容无回归
 - 记忆/计划同步：implementation-plan Phase 3 服务端项完成；sync-protocol meta/references 更新 replay 落地状态；新增 `.omp/plans/dependency-upgrade-plan.md`；版本 0.22.0 → 0.22.1（PATCH）；README badge、techContext、progress 同步
-- 发布：0.22.1 的 tag/Release 尚未创建，补发 0.9.0–0.22.x 历史版本不在本次范围，打 tag/Release 待用户授权
+- 发布：v0.22.1 tag + GitHub Release 已创建；补发 0.9.0–0.22.0 历史版本不在本次范围
 
 ## [2026-12-17] - AGENTS 架构落地（文档/规则重构）
 
@@ -14,7 +25,7 @@
 - 新增 `memory-bank/index.yaml`（纯路径索引，不记行数）与 `memory-bank/domains/ai-workflow/` 五件套，记忆/提交/跨仓/资源规则沉淀进领域层
 - 同步更新 activeContext/decisions/domains 中的旧编号引用；`.omp/README.md` 指向新章节；移除过时的 `.opencode` 命令；`.gitignore` 忽略 `.worktrees/`
 - 文档/规则变更，不升 `pluginVersion`；随本轮依赖升级一并提交（代码 → 版本 → 记忆分开）
-- 发布状态：master 已是 0.22.0，但 last tag/Release 仍停在 v0.8.10（0.9.0–0.22.0 没有 tag/GitHub Release）；AGENTS §6 与 ai-workflow 已补 release 硬规则，补打 tag/Release 待用户授权（不得把 AI/文档提交打进 tag）
+- 发布状态：master 已是 0.22.0；历史 v0.8.10 之后 0.9.0–0.22.0 没有 tag/GitHub Release；AGENTS §6 与 ai-workflow 已补 release 硬规则，后续 v0.22.1 / v0.22.2 按规则发布（不得把 AI/文档提交打进 tag）
 
 ## [2026-11-06] - pull 失败页重放 + 响应 gzip（版本 0.22.0）
 
