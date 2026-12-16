@@ -38,11 +38,12 @@ codetimetracker/
 
 ## 版本信息
 
-- `pluginVersion`：0.20.1（`gradle/libs.versions.toml` 单一来源，`build.gradle.kts` 引用，禁止硬编码）
-- 版本规则见 AGENTS.md R18
+- `pluginVersion`：0.22.1（`gradle/libs.versions.toml` 单一来源，`build.gradle.kts` 引用，禁止硬编码）
+- 版本规则见 AGENTS.md §4.4
 
 ## 依赖变更记录
 
-- sqlite-jdbc：3.53.2.1 → 3.53.4.0（0.19.4，构建卫生批次）
+- sqlite-jdbc：3.53.2.1 → 3.53.4.0（0.19.4，构建卫生批次）；3.53.4.0 → 3.55.0.0（0.22.1 例行升级）
+- Gson 2.14.0 → 2.15.0、Kotlin 2.5.0、IPGP 2.20.1、ben-manes 0.67.0、Gradle wrapper 9.9.4（0.22.1，例行依赖升级；每层 clean build 验证）
 - Kotlin 2.4.10 → 2.4.20、IPGP 2.18.1 → 2.19.0、ben-manes 0.61.0 → 0.64.0、Gradle wrapper 9.7.1 → 9.8.0（0.20.4，例行依赖升级；每层 clean build 验证）
-- JDK：Temurin 25.0.4 LTS（SDKMAN 25.x 线当前最高，无需更新）
+- JDK：Temurin 25.0.5.1 LTS（0.22.1 实测；LTS 线内，无需更新）

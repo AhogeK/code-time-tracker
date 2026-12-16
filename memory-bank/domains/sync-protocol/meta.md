@@ -43,9 +43,9 @@
 
 | | |
 |---|---|
-| 插件侧核对 | 2026-11-06 · v0.22.0（replay 恒发本地游标 + 旧服务端 400 回退 + 响应 gzip） |
-| 服务端契约核对 | 2026-11-06 · `../ctt-server` 工作区 v0.92.0 源码（`SyncPullService` / `SyncPullRequest` / `SyncProperties` / `SyncPullServiceTest` / `ResponseCompressionProbeTest`）；分页自 v0.62.0；Push 入参校验 v0.74.4；**replay 字段仅存在于工作树、未提交，发布版本待服务端确认** |
-| 覆盖 | 插件实现 + 服务端 pull/push/压缩契约；插件测试 145/145（含 sync 套件） |
+| 插件侧核对 | 2026-12-17 · v0.22.1（依赖升级；协议实现同 v0.22.0：replay 恒发本地游标 + 旧服务端 400 回退 + 响应 gzip） |
+| 服务端契约核对 | 2026-12-17 · `../ctt-server` tag `v0.125.4`（appVersion 0.125.10）：`SyncPullService` / `SyncPullRequest` / `SyncProperties` 含 replay（`f82eae1a`）；分页自 v0.62.0；Push 入参校验 v0.74.4；IDE 字段已入库 |
+| 覆盖 | 插件实现 + 服务端 pull/push/压缩契约；插件测试 147/147（含 sync 套件） |
 | 已知漂移 | 未逐条复核——依赖具体端点或字段前先回源 `../ctt-server` 与 `src/` |
 
 未核验部分当作线索，不当作事实。

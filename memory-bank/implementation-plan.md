@@ -1,6 +1,6 @@
 # Implementation Plan
 
-> 最后更新: 2026-09-17
+> 最后更新: 2026-12-17
 > 职责：阶段计划（大阶段划分与状态）。版本级交付见 `progress.md`；逐条变更见 `activeContext.md`。
 
 ## 阶段列表
@@ -27,9 +27,17 @@ ConnectionManager / MigrationManager / SessionRepository / StatsRepository 拆�
 | 本地数据：`CodingSession.ideVersion` + SQLite `ide_version`（幂等迁移）+ 追踪记录 `fullVersion` + 导出/导入携带 | ✅ 0.21.0 |
 | push：`SyncSessionDto`/`SyncSessionMapper` 逐会话发送 `ideName/ideVersion` | ✅ 0.21.0 |
 | pull：`SyncChangeDto` 可选 IDE + applier 优先采用服务端值、缺失回退本地 | ✅ 0.21.1 |
-| 服务端：`SyncSessionDto` 可选字段 + `coding_sessions` IDE 列 + 统计回退 | ⬜ 待 ctt-server 实施（插件先行兼容） |
+| 服务端：`SyncSessionDto` 可选字段 + `coding_sessions` IDE 列 + 统计回退 | ✅ ctt-server v0.125.4 / v0.125.10 已发布 |
 
-### Phase 4: 待定
+### Phase 4: 发布收尾（0.22.1）🔄 进行中
+
+| 项 | 状态 |
+|---|---|
+| 依赖例行升级（0.22.1：Gson / sqlite-jdbc / Kotlin / IPGP / ben-manes / Gradle 9.9.4） | ✅ 每层 clean build 147 绿 |
+| 关联项目对齐：ctt-server v0.125.4（replay + IDE 字段）、ctt-web v0.80.3 | ✅ 已发布 |
+| 0.22.1 master 同步与 tag/Release | 🔄 非 AI 提交逐条 cherry-pick；annotated tag + GitHub Release 待用户授权 |
+
+### Phase 5: 待定
 
 - 等待用户指示；候选方向不预登记
 
@@ -39,4 +47,4 @@ ConnectionManager / MigrationManager / SessionRepository / StatsRepository 拆�
 
 ## 领域知识
 
-跨轮次复用的判断已沉淀至 `memory-bank/domains/`（R29）：`sync-protocol`、`stats-aggregation`。新增领域按需建档。
+跨轮次复用的判断已沉淀至 `memory-bank/domains/`（见 `domains/README.md`）：`sync-protocol`、`stats-aggregation`、`ai-workflow`。新增领域按需建档。

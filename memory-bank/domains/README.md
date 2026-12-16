@@ -1,6 +1,6 @@
 # Domain Knowledge Map — code-time-tracker
 
-本仓库的领域知识库（R29 治理：该规则承载约束，本文件承载操作规程）。
+本仓库的领域知识库（AGENTS.md §1 治理：该规则承载约束，本文件承载操作规程）。
 
 ## 两层分工
 
@@ -23,7 +23,7 @@
 | 2 | `scenarios.md` → `principles.md` | 适用哪条判断；两个选项冲突时谁裁决 |
 | 3 | `practices.md` | 具体怎么做——参数、代码形态、坑 |
 | 4 | `references.md` | 事实查表：端点、字段、常量、路径 |
-| 5 | 源代码 / 配置 | 这些事实现在还成立吗（R29 回源） |
+| 5 | 源代码 / 配置 | 这些事实现在还成立吗（回源） |
 
 第 2–4 步不是固定顺序：契约问题可从 `references.md` 起；"为什么是这样"从 `practices.md` 起。
 
@@ -33,8 +33,9 @@
 |---|---|---|
 | [`sync-protocol`](./sync-protocol/meta.md) | 云同步协议与插件侧实现：LWW、游标、服务端分页、批量 upsert、墓碑、设备注册与自愈 | `sync-protocol/meta.md` |
 | [`stats-aggregation`](./stats-aggregation/meta.md) | 统计口径与聚合：并集合并、owner 隔离、时间切片、图表层级 | `stats-aggregation/meta.md` |
+| [`ai-workflow`](./ai-workflow/meta.md) | 本仓库的 agent 工作方式：记忆维护、提交/版本、跨仓需求、验证与资源清理 | `ai-workflow/meta.md` |
 
-## 每领域文件集（R29——建立即填实，禁止占位）
+## 每领域文件集（AGENTS.md §1——建立即填实，禁止占位）
 
 | 文件 | 装什么 | 什么时候读 |
 |---|---|---|
@@ -68,7 +69,7 @@
 
 | 问题 | 决定 | 理由 |
 |---|---|---|
-| 与代码同仓库还是独立仓库？ | **同仓库**（`memory-bank/` 随 git 提交） | 知识须与所描述的变更同 commit 演进（R5/R7）；agent 在仓库内直接可读，无需额外同步步骤 |
-| Markdown 还是 YAML？ | **Markdown** | 人与 agent 共读；表格已承载结构；当前规模（2 领域）下 YAML 的密度收益不抵可读性损失 |
+| 与代码同仓库还是独立仓库？ | **同仓库**（`memory-bank/` 随 git 提交） | 知识须与所描述的变更同轮演进（AGENTS.md §2.2）；agent 在仓库内直接可读，无需额外同步步骤 |
+| Markdown 还是 YAML？ | **Markdown** | 人与 agent 共读；表格已承载结构；当前规模（3 领域）下 YAML 的密度收益不抵可读性损失 |
 | 每条事实存这里还是链接？ | **链接** | 重复正是漂移之源；每条事实只有一个家 |
 | 结构优先还是检索优先？ | **结构优先** | 检索找到"看起来相关"；它无法告诉你缺了哪条决定性约束 |

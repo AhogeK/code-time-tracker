@@ -1,6 +1,6 @@
 # sync-protocol — references
 
-> 事实查表，不含判断。契约侧以 `../ctt-server` 源码为准（只读，R3）。
+> 事实查表，不含判断。契约侧以 `../ctt-server` 源码为准（只读，AGENTS.md §1.4）。
 
 ## 端点
 
@@ -37,7 +37,7 @@
 | 事实 | 值 |
 |---|---|
 | replay 查询语义 | `queryCursor = min(replayFromChangeId, persistedWatermark)`；`nextCursor = max(页尾, persistedWatermark)`（`SyncPullService.doPull`） |
-| replay 落地状态 | 2026-11-06 核对：`../ctt-server` 工作树已实现，**未进入任何提交**（HEAD 的 `SyncPullRequest` 无该字段）；报告所称 v0.81.0 与本地 0.92.0 不符，发布版本待服务端确认 |
+| replay 落地状态 | 2026-12-17 复核：`../ctt-server` tag `v0.125.4`（appVersion 0.125.10）已含 `SyncPullRequest.replayFromChangeId` 与 `SyncPullService` 处置（提交 `f82eae1a`）；旧实例 400 回退仍保留以兼容未升级部署 |
 | 旧服务端遇到新字段 | 两种可能：MVC 走 Jackson 2 默认配置 → 400；走 Jackson 3 → 忽略。插件对 400 已回退、对忽略无感，两种情况都不阻断同步 |
 | 插件请求头 | 每个请求带 `Accept-Encoding: gzip`；仅当响应 `Content-Encoding` 含 gzip 才解压 |
 | 容量实测 | 单条 change ≈506 B ⇒ 1000 条/页 ≈0.5 MB；新设备 20 年全量 ≈106 页 / 53 MB（服务端 references，2026-11-05 生产库只读测量） |

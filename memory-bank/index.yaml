@@ -1,0 +1,140 @@
+version: 1
+generated: "2026-12-17"
+purpose: >
+  AI 面向索引。先读本文件判断「该读哪个文件」，再只读命中项 —— 不要为了找答案遍历目录树，
+  也不要凭上下文记忆猜自己写过什么。
+how_to_use:
+  - '在 entries 里搜问题关键词 → 命中一行 → 只读该路径'
+  - '读完按 source_of_truth 回源核对：索引本身不是事实，只是定位'
+  - '索引里没有的，说明该知识尚未沉淀 → 检索补证后回写领域文件'
+maintenance:
+  - '本轮新增/删除/改名知识文件、或改变其职责 → 同轮更新本文件'
+  - 'files 是相对路径列表；domains 是领域到路径列表。只校验路径存在与归属，不记录行数'
+  - '索引只做定位，不写结论 —— 结论属于被指向的文件'
+files:
+  - AGENTS.md
+  - memory-bank/activeContext.md
+  - memory-bank/decisions.md
+  - memory-bank/implementation-plan.md
+  - memory-bank/progress.md
+  - memory-bank/projectbrief.md
+  - memory-bank/systemPatterns.md
+  - memory-bank/techContext.md
+  - memory-bank/archive/2026-08-29-activecontext-a-and-b-early.md
+  - memory-bank/archive/2026-09-03-progress-legacy.md
+  - memory-bank/archive/2026-09-03-sync-core-design.md
+  - memory-bank/archive/2026-11-06-activecontext-2026-08-09.md
+  - memory-bank/docs/DATABASE-MANAGER-REFACTORING.md
+  - memory-bank/domains/README.md
+domains:
+  sync-protocol:
+    - memory-bank/domains/sync-protocol/meta.md
+    - memory-bank/domains/sync-protocol/principles.md
+    - memory-bank/domains/sync-protocol/scenarios.md
+    - memory-bank/domains/sync-protocol/practices.md
+    - memory-bank/domains/sync-protocol/references.md
+  stats-aggregation:
+    - memory-bank/domains/stats-aggregation/meta.md
+    - memory-bank/domains/stats-aggregation/principles.md
+    - memory-bank/domains/stats-aggregation/scenarios.md
+    - memory-bank/domains/stats-aggregation/practices.md
+    - memory-bank/domains/stats-aggregation/references.md
+  ai-workflow:
+    - memory-bank/domains/ai-workflow/meta.md
+    - memory-bank/domains/ai-workflow/principles.md
+    - memory-bank/domains/ai-workflow/scenarios.md
+    - memory-bank/domains/ai-workflow/practices.md
+    - memory-bank/domains/ai-workflow/references.md
+entries:
+  - id: rules
+    path: AGENTS.md
+    answers:
+      - 这个项目有哪些硬规则
+      - 提交/分支/版本怎么做
+      - 什么必须停下来问用户
+      - 哪些内容禁止进 master
+    read_when: 会话开始 · 任何动手前
+    source_of_truth: 用户明确表述与本仓库规则（AGENTS.md 是唯一权威）
+
+  - id: state
+    path: memory-bank/activeContext.md
+    answers:
+      - 现在做到哪了
+      - 最近一轮改了什么
+      - 本轮遗留了什么
+    read_when: 会话开始 · 判断当前状态
+    source_of_truth: 本文件自身（时间线层，只记最近）
+
+  - id: milestones
+    path: memory-bank/progress.md
+    answers:
+      - 哪些版本交付了什么
+      - 当前插件版本
+    read_when: 评估整体进度
+    source_of_truth: git log + gradle/libs.versions.toml
+
+  - id: cross-cutting
+    path: memory-bank/systemPatterns.md
+    answers:
+      - 追踪引擎/数据层/同步/统计的横切约定
+      - 代码规范速查
+    read_when: 写任何代码前
+    source_of_truth: src/ 代码与配置
+
+  - id: stack
+    path: memory-bank/techContext.md
+    answers:
+      - 技术栈与版本
+      - 包结构与依赖变更
+    read_when: 改动构建/依赖/平台版本前
+    source_of_truth: build.gradle.kts + gradle/libs.versions.toml
+
+  - id: decisions
+    path: memory-bank/decisions.md
+    answers:
+      - 过去为什么这样决定
+      - 已否决或已实施的方案
+    read_when: 需要了解历史决策原因
+    source_of_truth: 决策时的代码、测试与用户表述
+
+  - id: plan
+    path: memory-bank/implementation-plan.md
+    answers:
+      - 大阶段做到哪了
+      - 下一步候选方向
+    read_when: 评估阶段进度
+    source_of_truth: 用户指示与 progress.md
+
+  - id: domains
+    path: memory-bank/domains/README.md
+    answers:
+      - 有哪些领域
+      - 领域文件怎么读
+    read_when: 会话开始定位领域知识
+    source_of_truth: memory-bank/domains/ 目录
+
+  - id: domain.sync-protocol
+    path: memory-bank/domains/sync-protocol/
+    answers:
+      - 云同步协议怎么工作
+      - 游标/分页/upsert/墓碑/失败页重放规则
+      - 插件侧契约与失败自愈
+    read_when: 改同步、DTO、API 契约或排查同步失败
+    source_of_truth: src/ 同步实现 + ../ctt-server 源码（只读）
+
+  - id: domain.stats-aggregation
+    path: memory-bank/domains/stats-aggregation/
+    answers:
+      - 时长并集与统计口径
+      - owner 隔离、时间切片、图表层级
+    read_when: 改 StatsRepository、TimeRangeUtils、统计 provider 或图表
+    source_of_truth: src/ 代码 + 真实 runIde 呈现
+
+  - id: domain.ai-workflow
+    path: memory-bank/domains/ai-workflow/
+    answers:
+      - 记忆/知识怎么维护
+      - 提交/版本/跨仓/验证怎么做
+      - 资源与规则如何收尾
+    read_when: 开始任何维护、提交、知识整理或规则变更
+    source_of_truth: AGENTS.md + 本仓库脚本/CI/配置
