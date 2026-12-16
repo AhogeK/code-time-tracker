@@ -96,7 +96,7 @@ class SyncSettingsConfigurable : SearchableConfigurable {
     override fun getId(): String = "com.ahogek.codetimetracker.syncSettings"
 
     override fun createComponent(): JComponent {
-        serverUrlField.toolTipText = "ctt-server base URL, e.g. http://localhost:8080/ctt-server"
+        serverUrlField.toolTipText = "ctt-server base URL, e.g. https://ctt.ahogek.com/ctt-server"
         syncEnabledCheckBox.toolTipText = "Enables uploading and downloading coding sessions"
 
         getKeyButton.addActionListener { openWebConsole() }

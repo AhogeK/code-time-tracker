@@ -58,7 +58,13 @@ intellijPlatform {
         }
 
         changeNotes = """
-            Initial version
+            <ul>
+              <li><strong>Cloud Sync</strong>: optional multi-device sync with a self-hosted ctt-server, paginated pulls, batched upserts, failed-page replay, and gzip responses.</li>
+              <li><strong>Session-level IDE metadata</strong>: each coding session records its IDE name and version.</li>
+              <li><strong>Statistics accuracy</strong>: overlapping sessions are merged as a union across summary, heatmap, and weekly-hour views; language names are normalized against a bundled vocabulary; yearly activity tiers use half-open boundaries.</li>
+              <li><strong>Compatibility</strong>: requires JetBrains IDEs 2026.1+ (Build 261+) and Java 25.</li>
+              <li><strong>Tooling</strong>: Kotlin 2.5.0, Gradle 9.9.4, IntelliJ Platform Gradle Plugin 2.20.1, Gson 2.15.0, sqlite-jdbc 3.55.0.0.</li>
+            </ul>
         """.trimIndent()
     }
 

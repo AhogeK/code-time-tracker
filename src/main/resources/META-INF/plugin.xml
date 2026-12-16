@@ -29,7 +29,8 @@
       <li><strong>Multi-Project Support</strong> - Track multiple projects independently with separate analytics</li>
       <li><strong>Visual Analytics</strong> - Interactive heatmaps, language distribution charts, and hourly coding patterns</li>
       <li><strong>Data Management</strong> - Export and import your tracking data in JSON format for backup or migration</li>
-      <li><strong>Privacy First</strong> - All data stored locally in SQLite, never sent to external servers</li>
+      <li><strong>Cloud Sync (optional)</strong> - Sync sessions across devices through your own self-hosted ctt-server, with per-session IDE metadata, paginated pulls, and last-write-wins conflict resolution</li>
+      <li><strong>Privacy First</strong> - All data stored locally in SQLite. Cloud sync is opt-in and only talks to the self-hosted server you configure</li>
     </ul>
 
     <h2>🚀 Getting Started</h2>
@@ -66,7 +67,7 @@
 
     <h2>📄 License & Copyright</h2>
     <p>
-      Copyright © 2025 <a href="https://www.ahogek.com">AhogeK</a>. All rights reserved.<br/>
+      Copyright © 2025-2026 <a href="https://www.ahogek.com">AhogeK</a>. All rights reserved.<br/>
       Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br/>
       This is free and open-source software.
     </p>
