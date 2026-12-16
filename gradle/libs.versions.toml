@@ -6,8 +6,8 @@ pluginVersion = "0.22.0"
 # dependencies versions
 junitVersion = "6.1.3"
 assertjCoreVersion = "4.0.0-M1"
-sqliteJdbcVersion = "3.53.4.0"
-gsonVersion = "2.14.0"
+sqliteJdbcVersion = "3.55.0.0"
+gsonVersion = "2.15.0"
 lGoodDatePickerVersion = "11.2.1"
 
 [libraries]
@@ -24,6 +24,6 @@ lgooddatepicker = { module = "com.github.lgooddatepicker:LGoodDatePicker", versi
 [plugins]
 
 java = { id = "java" }
-jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version = "2.4.20" }
-jetbrains-intellij-platform = { id = "org.jetbrains.intellij.platform", version = "2.19.0" }
-ben-manes = { id = "io.github.ben-manes.versions", version = "0.64.0" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version = "2.5.0" }
+jetbrains-intellij-platform = { id = "org.jetbrains.intellij.platform", version = "2.20.1" }
+ben-manes = { id = "io.github.ben-manes.versions", version = "0.67.0" }
